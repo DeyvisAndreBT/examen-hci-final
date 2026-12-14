@@ -1,0 +1,619 @@
+/* =========================================================
+   REGLA DE COLOR 60 - 30 - 10:
+   - 60% Blanco: #FFFFFF / #F8F7FC (fondos principales y tarjetas)
+   - 30% Morado: #6D28D9 / #5B21B6 / #EDE9FE (marca, botones, acentos)
+   - 10% Negro:  #111827 / #1F2937 (tipografía fuerte, bordes, contraste)
+   ========================================================= */
+
+:root {
+  --blanco-principal: #ffffff;
+  --blanco-suave: #f8f7fc;
+  --morado-principal: #6d28d9;
+  --morado-oscuro: #5b21b6;
+  --morado-claro: #ede9fe;
+  --negro-principal: #111827;
+  --negro-secundario: #374151;
+  --borde-gris: #e5e7eb;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background-color: var(--blanco-suave);
+  color: var(--negro-principal);
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.container {
+  width: 92%;
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   FUNCIONALIDAD 3: MENÚ DE NAVEGACIÓN ("Comprar" / "Vender")
+   ========================================================= */
+.navbar {
+  background-color: var(--blanco-principal);
+  border-bottom: 2px solid var(--morado-claro);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 10px rgba(17, 24, 39, 0.05);
+}
+
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.brand-badge {
+  background-color: var(--morado-principal);
+  color: var(--blanco-principal);
+  font-weight: 800;
+  padding: 0.45rem 0.7rem;
+  border-radius: 8px;
+  font-size: 1.05rem;
+  letter-spacing: 0.5px;
+}
+
+.brand h1 {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--negro-principal);
+  letter-spacing: 0.5px;
+}
+
+.brand h1 span {
+  color: var(--morado-principal);
+}
+
+.main-menu {
+  display: flex;
+  background-color: var(--morado-claro);
+  padding: 0.3rem;
+  border-radius: 10px;
+  gap: 0.35rem;
+}
+
+.menu-btn {
+  border: none;
+  background: transparent;
+  color: var(--negro-principal);
+  font-size: 1rem;
+  font-weight: 700;
+  padding: 0.6rem 1.6rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.menu-btn:hover {
+  background-color: rgba(109, 40, 217, 0.12);
+}
+
+.menu-btn.active {
+  background-color: var(--morado-principal);
+  color: var(--blanco-principal);
+  box-shadow: 0 2px 6px rgba(109, 40, 217, 0.35);
+}
+
+/* =========================================================
+   CONTENIDO PRINCIPAL Y BANNER MORADO (30%)
+   ========================================================= */
+main {
+  flex: 1;
+  padding: 2rem 0;
+}
+
+.vista {
+  display: none;
+}
+
+.vista.active {
+  display: block;
+}
+
+.hero-banner {
+  background: linear-gradient(135deg, var(--morado-principal), var(--morado-oscuro));
+  color: var(--blanco-principal);
+  padding: 2rem;
+  border-radius: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.hero-banner h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.35rem;
+}
+
+.hero-banner p {
+  color: var(--morado-claro);
+  font-size: 0.98rem;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 260px;
+  max-width: 420px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 0.85rem 1.1rem;
+  border-radius: 10px;
+  border: 2px solid var(--negro-principal);
+  font-size: 0.95rem;
+  background-color: var(--blanco-principal);
+  color: var(--negro-principal);
+  outline: none;
+}
+
+.search-box input:focus {
+  border-color: var(--morado-claro);
+}
+
+/* Filtros */
+.filtros-bar {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.75rem;
+}
+
+.filtro-btn {
+  background-color: var(--blanco-principal);
+  color: var(--negro-principal);
+  border: 1.5px solid var(--borde-gris);
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.filtro-btn:hover {
+  border-color: var(--morado-principal);
+  color: var(--morado-principal);
+}
+
+.filtro-btn.active {
+  background-color: var(--negro-principal);
+  color: var(--blanco-principal);
+  border-color: var(--negro-principal);
+}
+
+/* =========================================================
+   FUNCIONALIDAD 1: LISTA DE RECOMENDACIONES
+   ========================================================= */
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.section-header h3 {
+  font-size: 1.35rem;
+  color: var(--negro-principal);
+}
+
+.badge-count {
+  background-color: var(--morado-claro);
+  color: var(--morado-principal);
+  font-weight: 700;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.88rem;
+}
+
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 1.5rem;
+}
+
+.producto-card {
+  background-color: var(--blanco-principal);
+  border: 1px solid var(--borde-gris);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.producto-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(109, 40, 217, 0.14);
+  border-color: var(--morado-principal);
+}
+
+.card-img-container {
+  position: relative;
+  height: 190px;
+  background-color: #f3f4f6;
+}
+
+.card-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.card-tag {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--morado-principal);
+  color: var(--blanco-principal);
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: 6px;
+}
+
+.card-body {
+  padding: 1.15rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.card-cat {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--morado-principal);
+  text-transform: uppercase;
+  margin-bottom: 0.25rem;
+}
+
+.card-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--negro-principal);
+  margin-bottom: 0.4rem;
+}
+
+.card-meta {
+  font-size: 0.85rem;
+  color: var(--negro-secundario);
+  margin-bottom: 1rem;
+}
+
+.card-footer {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--borde-gris);
+}
+
+.card-price {
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--negro-principal);
+}
+
+.btn-ver-detalle {
+  background-color: var(--morado-claro);
+  color: var(--morado-principal);
+  border: none;
+  padding: 0.45rem 0.9rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+
+.producto-card:hover .btn-ver-detalle {
+  background-color: var(--morado-principal);
+  color: var(--blanco-principal);
+}
+
+/* =========================================================
+   FORMULARIO DE VENTA
+   ========================================================= */
+.form-card {
+  background-color: var(--blanco-principal);
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid var(--borde-gris);
+  max-width: 760px;
+  margin: 0 auto;
+  box-shadow: 0 6px 18px rgba(17, 24, 39, 0.05);
+}
+
+.form-card h2 {
+  color: var(--negro-principal);
+  margin-bottom: 0.35rem;
+}
+
+.form-subtitle {
+  color: var(--negro-secundario);
+  margin-bottom: 1.5rem;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.form-group {
+  margin-bottom: 1rem;
+}
+
+.form-group label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--negro-principal);
+  font-size: 0.92rem;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  border: 1.5px solid var(--borde-gris);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  background-color: var(--blanco-principal);
+  color: var(--negro-principal);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--morado-principal);
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+/* Botones reutilizables */
+.btn-primary {
+  background-color: var(--morado-principal);
+  color: var(--blanco-principal);
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--morado-oscuro);
+}
+
+.btn-secondary {
+  background-color: var(--blanco-principal);
+  color: var(--negro-principal);
+  border: 1.5px solid var(--borde-gris);
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-dark {
+  background-color: var(--negro-principal);
+  color: var(--blanco-principal);
+  border: none;
+  padding: 0.75rem 1.4rem;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.btn-dark:hover {
+  background-color: #000000;
+}
+
+/* =========================================================
+   FUNCIONALIDAD 2: MODAL PRODUCTO Y SUS CARACTERÍSTICAS
+   ========================================================= */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(17, 24, 39, 0.7);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 1rem;
+}
+
+.modal-overlay.open {
+  display: flex;
+}
+
+.modal-box {
+  background-color: var(--blanco-principal);
+  width: 100%;
+  max-width: 820px;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  border: 2px solid var(--morado-principal);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background-color: var(--negro-principal);
+  color: var(--blanco-principal);
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 1.35rem;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.modal-body {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+}
+
+.modal-img-wrapper {
+  position: relative;
+  background-color: #f3f4f6;
+  min-height: 320px;
+}
+
+.modal-img-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.modal-info {
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-cat {
+  color: var(--morado-principal);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+}
+
+.modal-info h2 {
+  font-size: 1.5rem;
+  margin: 0.25rem 0 0.5rem;
+  color: var(--negro-principal);
+}
+
+.modal-price {
+  font-size: 1.65rem;
+  font-weight: 800;
+  color: var(--morado-principal);
+  margin-bottom: 0.85rem;
+}
+
+.modal-desc {
+  color: var(--negro-secundario);
+  font-size: 0.95rem;
+  margin-bottom: 1.1rem;
+}
+
+.specs-box {
+  background-color: var(--blanco-suave);
+  border: 1px solid var(--morado-claro);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.specs-box h4 {
+  font-size: 0.92rem;
+  color: var(--negro-principal);
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+}
+
+.specs-list {
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.specs-list li {
+  padding: 0.25rem 0;
+  border-bottom: 1px dashed var(--borde-gris);
+}
+
+.specs-list li:last-child {
+  border-bottom: none;
+}
+
+.modal-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Toast y Footer */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background-color: var(--negro-principal);
+  color: var(--blanco-principal);
+  border-left: 5px solid var(--morado-principal);
+  padding: 0.9rem 1.3rem;
+  border-radius: 8px;
+  font-weight: 600;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(15px);
+  transition: all 0.25s ease;
+  z-index: 300;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.footer {
+  background-color: var(--negro-principal);
+  color: var(--blanco-principal);
+  text-align: center;
+  padding: 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+@media (max-width: 720px) {
+  .modal-body {
+    grid-template-columns: 1fr;
+  }
+  .modal-img-wrapper {
+    min-height: 220px;
+  }
+}

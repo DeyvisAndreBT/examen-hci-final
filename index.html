@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARKETPLACE CONECTA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <!-- FUNCIONALIDAD 3: Menú superior claro y visible ("Comprar" / "Vender") -->
+  <header class="navbar">
+    <div class="container navbar-content">
+      <div class="brand" onclick="cambiarVista('comprar')">
+        <span class="brand-badge">MC</span>
+        <h1>MARKETPLACE <span>CONECTA</span></h1>
+      </div>
+
+      <nav class="main-menu" aria-label="Menú principal">
+        <button id="btn-nav-comprar" class="menu-btn active" onclick="cambiarVista('comprar')">
+          Comprar
+        </button>
+        <button id="btn-nav-vender" class="menu-btn" onclick="cambiarVista('vender')">
+          Vender
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SECCIÓN COMPRAR -->
+    <section id="vista-comprar" class="vista active">
+      <div class="hero-banner">
+        <div>
+          <h2>Compra y vende fácil, rápido y seguro</h2>
+          <p>Explora artículos seleccionados especialmente para ti con información clara y directa.</p>
+        </div>
+        <div class="search-box">
+          <input
+            type="text"
+            id="buscador"
+            placeholder="Buscar productos (ej. laptop, bicicleta, silla)..."
+            oninput="filtrarProductos()"
+          />
+        </div>
+      </div>
+
+      <!-- Filtros por categoría -->
+      <div class="filtros-bar" id="filtros-categorias">
+        <button class="filtro-btn active" data-cat="Todos">Todos</button>
+        <button class="filtro-btn" data-cat="Tecnología">Tecnología</button>
+        <button class="filtro-btn" data-cat="Hogar">Hogar</button>
+        <button class="filtro-btn" data-cat="Deportes">Deportes</button>
+        <button class="filtro-btn" data-cat="Moda">Moda</button>
+      </div>
+
+      <!-- FUNCIONALIDAD 1: Lista de Recomendaciones -->
+      <div class="section-header">
+        <h3>Recomendaciones para ti</h3>
+        <span id="contador-resultados" class="badge-count">6 productos</span>
+      </div>
+
+      <div id="grid-recomendaciones" class="productos-grid">
+        <!-- Las tarjetas se renderizan desde app.js -->
+      </div>
+    </section>
+
+    <!-- SECCIÓN VENDER -->
+    <section id="vista-vender" class="vista">
+      <div class="form-card">
+        <h2>Publicar un producto</h2>
+        <p class="form-subtitle">Completa los datos para que tu artículo aparezca en la lista de recomendaciones.</p>
+
+        <form id="form-publicar" onsubmit="publicarProducto(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="titulo">Nombre del producto *</label>
+              <input type="text" id="titulo" required placeholder="Ej. Audífonos Bluetooth Pro" />
+            </div>
+
+            <div class="form-group">
+              <label for="precio">Precio (S/) *</label>
+              <input type="number" id="precio" required min="1" step="0.01" placeholder="Ej. 180.00" />
+            </div>
+
+            <div class="form-group">
+              <label for="categoria">Categoría *</label>
+              <select id="categoria" required>
+                <option value="Tecnología">Tecnología</option>
+                <option value="Hogar">Hogar</option>
+                <option value="Deportes">Deportes</option>
+                <option value="Moda">Moda</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="estado">Estado del artículo *</label>
+              <select id="estado" required>
+                <option value="Nuevo">Nuevo</option>
+                <option value="Como nuevo">Como nuevo</option>
+                <option value="Usado - Buen estado">Usado - Buen estado</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="ubicacion">Ubicación *</label>
+              <input type="text" id="ubicacion" required placeholder="Ej. Lima, Miraflores" />
+            </div>
+
+            <div class="form-group">
+              <label for="vendedor">Nombre del vendedor *</label>
+              <input type="text" id="vendedor" required placeholder="Ej. Carlos Mendoza" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="imagen">URL de imagen (opcional)</label>
+            <input type="url" id="imagen" placeholder="https://ejemplo.com/foto.jpg" />
+          </div>
+
+          <div class="form-group">
+            <label for="descripcion">Descripción y características *</label>
+            <textarea
+              id="descripcion"
+              rows="3"
+              required
+              placeholder="Detalla las especificaciones principales, medidas, garantía o accesorios incluidos..."
+            ></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" onclick="cambiarVista('comprar')">Cancelar</button>
+            <button type="submit" class="btn-primary">Publicar ahora</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- FUNCIONALIDAD 2: Modal con Producto y sus Características -->
+  <div id="modal-producto" class="modal-overlay" onclick="cerrarModalExterno(event)">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-close" onclick="cerrarModal()" aria-label="Cerrar detalle">&times;</button>
+
+      <div class="modal-body">
+        <div class="modal-img-wrapper">
+          <img id="modal-img" src="" alt="Imagen del producto" />
+          <span id="modal-tag" class="card-tag">Recomendado</span>
+        </div>
+
+        <div class="modal-info">
+          <span id="modal-categoria" class="modal-cat">Categoría</span>
+          <h2 id="modal-titulo">Nombre del producto</h2>
+          <p id="modal-precio" class="modal-price">S/ 0.00</p>
+          <p id="modal-descripcion" class="modal-desc">Descripción detallada del artículo.</p>
+
+          <!-- Tabla de características técnicas -->
+          <div class="specs-box">
+            <h4>Características del producto</h4>
+            <ul class="specs-list">
+              <li><strong>Estado:</strong> <span id="spec-estado">-</span></li>
+              <li><strong>Ubicación:</strong> <span id="spec-ubicacion">-</span></li>
+              <li><strong>Vendedor:</strong> <span id="spec-vendedor">-</span></li>
+              <li><strong>Garantía / Entrega:</strong> <span id="spec-garantia">-</span></li>
+            </ul>
+          </div>
+
+          <div class="modal-actions">
+            <button class="btn-primary" onclick="accionComprar()">Comprar ahora</button>
+            <button class="btn-dark" onclick="accionContactar()">Contactar vendedor</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notificación flotante -->
+  <div id="toast" class="toast">Mensaje de confirmación</div>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>MARKETPLACE CONECTA</strong> &copy; 2026 — Plataforma de compra y venta directa.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
